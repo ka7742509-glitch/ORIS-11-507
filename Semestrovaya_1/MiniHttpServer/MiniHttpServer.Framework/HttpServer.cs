@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using MiniHttpServer.Framework.Configuration;
 using MiniHttpServer.Framework.Handlers;
+using MiniHttpServer.Framework.Results;
 
 namespace MiniHttpServer.Framework;
 
@@ -49,7 +50,6 @@ public class HttpServer
     private void Receive()
     {
         if (!_isRunning || _listener is null) return;
-
         try
         {
             _listener.BeginGetContext(ListenerCallback, _listener);
@@ -64,11 +64,9 @@ public class HttpServer
     private async void ListenerCallback(IAsyncResult result)
     {
         HttpListenerContext? context = null;
-
         try
         {
             if (_listener is null) return;
-
             try
             {
                 context = _listener.EndGetContext(result);
@@ -77,7 +75,6 @@ public class HttpServer
             {
                 return;
             }
-
             Receive();
         }
         catch (Exception ex)
@@ -106,12 +103,8 @@ public class HttpServer
     {
         try
         {
-            string home = ConfigurationManager.Instance.Settings.HomePagePath;
-            byte[] buffer = Encoding.UTF8.GetBytes(
-                "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"utf-8\">" +
-                $"<title>{code}</title></head><body><h1>{code}</h1><p>{message}</p>" +
-                $"<p><a href=\"{home}\">Вернуться на главную</a></p></body></html>");
-
+            string path = context.Request.Url?.LocalPath ?? "/";
+            byte[] buffer = Encoding.UTF8.GetBytes(ErrorPage.Render(code, message, path));
             context.Response.StatusCode = code;
             context.Response.ContentType = "text/html; charset=utf-8";
             context.Response.ContentLength64 = buffer.Length;

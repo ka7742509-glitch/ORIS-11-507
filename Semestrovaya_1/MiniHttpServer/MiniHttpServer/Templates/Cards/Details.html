@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -23,114 +23,154 @@
         </nav>
     </div>
 </header>
-
 <main class="main">
     <div class="main__bg"></div>
     <div class="main__overlay"></div>
-
     <div class="container">
-        <div class="card-detail">
-            <div class="card-detail__image">
-                <img src="/images/cards/${NumberPadded}.webp" alt="${Card.Name}" class="card-detail__img">
+        <div class="cd-layout">
+            <div class="cd-image">
+                <img src="/images/cards/${NumberPadded}.webp" alt="${Card.Name}">
             </div>
-
-            <div class="card-detail__info">
-                <div class="info-row">
-                    <div class="info-row__label">CARD NAME</div>
-                    <div class="info-row__value info-row__value--title">${Card.Name}</div>
-                </div>
-
-                <div class="info-row">
-                    <div class="info-row__label">MANA COST</div>
-                    <div class="info-row__value">${Card.ManaCost}</div>
-                </div>
-
-                <div class="info-row info-row--split">
-                    <div class="info-row__half">
-                        <div class="info-row__label">TYPE</div>
-                        <div class="info-row__value">${Card.TypeLine}</div>
+            <div class="cd-info">
+                <div class="cd-row">
+                    <div class="cd-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+                        Card Name
                     </div>
-                    <div class="info-row__half">
-                        <div class="info-row__label">RARITY</div>
-                        <div class="info-row__value">${Rarity.Name}</div>
+                    <div class="cd-value cd-value--name">${Card.Name}</div>
+                </div>
+                $if(Card.ManaCost)
+                <div class="cd-row">
+                    <div class="cd-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="8" r="2.4"/><circle cx="15" cy="6" r="2.4"/><circle cx="11" cy="14" r="2.4"/><circle cx="18" cy="13" r="2.4"/></svg>
+                        Mana Cost
+                    </div>
+                    <div class="cd-mana">
+                        $foreach(var m in ManaSymbols)
+                        <span class="${m.Class}" title="${m.Title}">${m.Label}</span>
+                        $endfor
                     </div>
                 </div>
-
+                $endif
+                <div class="cd-split">
+                    <div class="cd-row">
+                        <div class="cd-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/><path d="M17 15l3 3-3 3"/></svg>
+                            Type
+                        </div>
+                        <div class="cd-value">${Card.TypeLine}</div>
+                    </div>
+                    <div class="cd-row">
+                        <div class="cd-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 9-8 9-8-9z"/></svg>
+                            Rarity
+                        </div>
+                        <div class="cd-value">${Rarity.Name}</div>
+                    </div>
+                </div>
                 $if(Card.RulesText)
-                <div class="info-row">
-                    <div class="info-row__label">RULES TEXT</div>
-                    <div class="info-row__value info-row__value--rules">${Card.RulesText}</div>
+                <div class="cd-row cd-row--line">
+                    <div class="cd-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg>
+                        Rules Text
+                    </div>
+                    <div class="cd-rules">
+                        $foreach(var p in RulesParagraphs)
+                        <p>${p}</p>
+                        $endfor
+                    </div>
                 </div>
                 $endif
-
                 $if(Card.FlavorText)
-                <div class="info-row">
-                    <div class="info-row__label">FLAVOR TEXT</div>
-                    <div class="info-row__value info-row__value--flavor">${Card.FlavorText}</div>
+                <div class="cd-row">
+                    <div class="cd-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c6 0 10-4 10-10"/><path d="M14 4c3 0 6 2 6 6-3 0-6-2-6-6z"/><path d="M8 12c-2 0-4-1-4-4 3 0 4 1 4 4z"/></svg>
+                        Flavor Text
+                    </div>
+                    <div class="cd-flavor">${Card.FlavorText}</div>
                 </div>
                 $endif
-
-                <div class="info-row info-row--split">
-                    <div class="info-row__half">
-                        <div class="info-row__label">ARTIST</div>
-                        <div class="info-row__value info-row__value--link">${Artist.Name}</div>
+                <div class="cd-split cd-row--line">
+                    <div class="cd-row">
+                        <div class="cd-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+                            Artist
+                        </div>
+                        <div class="cd-value cd-value--link">${Artist.Name}</div>
                     </div>
-                    <div class="info-row__half">
-                        <div class="info-row__label">P/T</div>
-                        <div class="info-row__value">${PowerToughness}</div>
+                    $if(PowerToughness)
+                    <div class="cd-row">
+                        <div class="cd-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V10"/><path d="M12 20V4"/><path d="M18 20v-6"/></svg>
+                            P/T
+                        </div>
+                        <div class="cd-value cd-value--pt">${PowerToughness}</div>
+                    </div>
+                    $endif
+                </div>
+                <div class="cd-split">
+                    <div class="cd-row">
+                        <div class="cd-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg>
+                            Set
+                        </div>
+                        <div class="cd-value cd-value--link">${Set.Name}</div>
+                    </div>
+                    <div class="cd-row">
+                        <div class="cd-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+                            Number
+                        </div>
+                        <div class="cd-value">${Card.Number}</div>
                     </div>
                 </div>
-
-                <div class="info-row info-row--split">
-                    <div class="info-row__half">
-                        <div class="info-row__label">SET</div>
-                        <div class="info-row__value info-row__value--link">${Set.Name}</div>
+                <div class="cd-row">
+                    <div class="cd-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+                        Language
                     </div>
-                    <div class="info-row__half">
-                        <div class="info-row__label">NUMBER</div>
-                        <div class="info-row__value">${Card.Number}</div>
-                    </div>
-                </div>
-
-                <div class="info-row">
-                    <div class="info-row__label">LANGUAGE</div>
-                    <div class="info-row__value">${Card.Language}</div>
+                    <div class="cd-value">${Card.Language}</div>
                 </div>
             </div>
-        </div>
-
-        <div class="printings">
-            <div class="printings__header">
-                <span>PRINTINGS (1)</span>
-                <a href="#" class="printings__view">VIEW</a>
+            <div class="cd-legal">
+                $if(LegalFormats)
+                <div class="cd-legal__head">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>
+                    Legal Formats
+                </div>
+                <p class="cd-legal__list">${LegalFormats}</p>
+                $endif
             </div>
-            <div class="printings__grid">
-                <a href="/cards/details?id=${Card.Id}" class="printings__item">
-                    <img src="/images/cards/${NumberPadded}.webp" alt="${Card.Name}" class="printings__thumb">
-                    <div class="printings__badge">
-                        <span>${Set.Code}</span>
-                        <span>#${Card.Number}</span>
+            <div class="cd-printings">
+                <div class="cd-printings__head">
+                    <span>Printings (1)</span>
+                    <a href="/cards/details?id=${Card.Id}">View</a>
+                    <div class="cd-langs">
+                        $foreach(var lang in Languages)
+                        $if(lang.IsActive)
+                        <button class="is-active">${lang.Code}</button>
+                        $else
+                        <button>${lang.Code}</button>
+                        $endif
+                        $endfor
                     </div>
+                </div>
+                <a href="/cards/details?id=${Card.Id}" class="cd-printings__item">
+                    <img src="/images/cards/${NumberPadded}.webp" alt="${Card.Name}">
+                    <span class="cd-printings__badge"><span class="cd-printings__set">${Set.Code}</span><span>#${Card.Number}</span></span>
                 </a>
             </div>
         </div>
-
-        <div class="language-switcher">
-            $foreach(var lang in Languages)
-            $if(lang.IsActive)
-            <button class="language-switcher__btn language-switcher__btn--active">${lang.Code}</button>
-            $else
-            <button class="language-switcher__btn">${lang.Code}</button>
-            $endif
-            $endfor
-        </div>
     </div>
 </main>
-
 <footer class="site-footer">
     <div class="site-footer__banners">
-        <img src="/images/ui/banner-secret-lair.webp" alt="" class="site-footer__banner">
-        <img src="/images/ui/banner-star-trek.jpg" alt="" class="site-footer__banner">
+        <a href="https://secretlair.wizards.com/" target="_blank" rel="noopener">
+            <img src="/images/ui/banner-secret-lair.webp" alt="Secret Lair" class="site-footer__banner">
+        </a>
+        <a href="https://www.amazon.com/magic-gathering" target="_blank" rel="noopener">
+            <img src="/images/ui/banner-star-trek.jpg" alt="Magic on Amazon" class="site-footer__banner">
+        </a>
     </div>
     <div class="container site-footer__content">
         <div class="site-footer__columns">
@@ -204,7 +244,6 @@
         </div>
     </div>
 </footer>
-
-<script src="/js/search.js"></script>
+<script src="/js/app.js"></script>
 </body>
 </html>

@@ -1,11 +1,122 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <a href="/cards/list">Go to Homepage</a>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Code} | Gatherer</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/error.css">
 </head>
 <body>
+<div class="err-hero">
+    <header class="err-header">
+        <a href="/cards/list" class="err-brand">
+            <img src="/images/ui/gatherer-logo-full.svg" alt="" class="err-brand__icon">
+            
+        </a>
+        <nav class="err-nav">
+            <a href="#"><img src="/images/ui/search.svg" alt="">Advanced Search</a>
+            <a href="#"><img src="/images/ui/sets.svg" alt="">Sets</a>
+            <a href="#"><img src="/images/ui/random.svg" alt="">Random</a>
+            <a href="#"><img src="/images/ui/syntax.svg" alt="">Syntax</a>
+        </nav>
+    </header>
 
+    <div class="err">
+        <div class="err__stage">
+            <div class="err__halo"></div>
+            <img class="err__icon" src="/images/ui/not-found-icon.png" alt="Warning sign">
+        </div>
+        <div class="err__code">Error ${Code}</div>
+        <h1 class="err__title">${Title}</h1>
+        <p class="err__text">${Message}</p>
+        <div class="err__actions">
+            <button type="button" class="err__btn" onclick="history.back()">Go to Previous Page</button>
+            <a class="err__btn" href="${HomePath}">Go to Homepage</a>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="site-footer__banners">
+        <a href="https://secretlair.wizards.com/" target="_blank" rel="noopener">
+            <img src="/images/ui/banner-secret-lair.webp" alt="Secret Lair" class="site-footer__banner">
+        </a>
+        <a href="https://www.amazon.com/magic-gathering" target="_blank" rel="noopener">
+            <img src="/images/ui/banner-star-trek.jpg" alt="Magic on Amazon" class="site-footer__banner">
+        </a>
+    </div>
+    <div class="container site-footer__content">
+        <div class="site-footer__columns">
+            <div class="site-footer__column">
+                <h4 class="site-footer__heading">Find</h4>
+                <ul class="site-footer__list">
+                    <li><a href="#">Articles</a></li>
+                    <li><a href="#">Club support</a></li>
+                    <li><a href="#">Digital Books</a></li>
+                    <li><a href="#">Formats</a></li>
+                    <li><a href="#">Rules</a></li>
+                    <li><a href="#">Military Support</a></li>
+                </ul>
+            </div>
+            <div class="site-footer__column">
+                <h4 class="site-footer__heading">Company</h4>
+                <ul class="site-footer__list">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Accounts</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Wizards Play Network</a></li>
+                    <li><a href="#">Affiliate Program Disclosure</a></li>
+                </ul>
+            </div>
+            <div class="site-footer__column">
+                <h4 class="site-footer__heading">Magic</h4>
+                <ul class="site-footer__list">
+                    <li><a href="#">Magic: The Gathering</a></li>
+                    <li><a href="#">Magic Arena</a></li>
+                    <li><a href="#">Magic.gg</a></li>
+                    <li><a href="#">Store & Events Locator</a></li>
+                    <li><a href="#">Secret Lair</a></li>
+                    <li><a href="#">SpellTable</a></li>
+                </ul>
+            </div>
+            <div class="site-footer__column">
+                <h4 class="site-footer__heading">Brands</h4>
+                <ul class="site-footer__list">
+                    <li><a href="#">Dungeons & Dragons</a></li>
+                    <li><a href="#">Duel Masters</a></li>
+                    <li><a href="#">Magic</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer__logos">
+            <img src="/images/ui/wotc.svg" alt="Wizards of the Coast" class="site-footer__logo">
+            <img src="/images/ui/hasbro.svg" alt="Hasbro" class="site-footer__logo">
+            <img src="/images/ui/esrb.png" alt="ESRB" class="site-footer__logo">
+            <img src="/images/ui/teen-esrb.png" alt="Teen" class="site-footer__logo">
+        </div>
+        <div class="site-footer__legal">
+            <a href="#">Terms</a>
+            <a href="#">Code of Conduct</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Customer Support</a>
+            <a href="#">Your Privacy Choices</a>
+            <a href="#">Fan Content Policy</a>
+            <a href="#">Attribution</a>
+            <a href="#">Accessibility Statement</a>
+            <a href="#">Do Not Sell or Share My Personal Information</a>
+            <a href="#">Changelog</a>
+            <select class="site-footer__lang">
+                <option>English</option>
+            </select>
+        </div>
+        <div class="site-footer__copy">
+            Gatherer provides the official and most up-to-date card text and rulings directly from Wizards of the Coast.<br>
+            © 1993-2026 Wizards of the Coast LLC, a subsidiary of Hasbro, Inc. All Rights Reserved.
+        </div>
+    </div>
+</footer>
 </body>
 </html>

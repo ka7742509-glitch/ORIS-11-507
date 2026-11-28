@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" fill="none">
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#56ccf2" flood-opacity="0.55" result="cyan"/>
+      <feDropShadow in="cyan" dx="0" dy="0" stdDeviation="3" flood-color="#feb13d" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <path d="M120 16 L226 200 H14 Z" fill="#0b0b0d" stroke="#feb13d" stroke-width="9" stroke-linejoin="round"/>
+    <circle cx="103" cy="84" r="13" fill="#feb13d"/>
+    <path d="M99 102 L91 132 L119 142 L111 170" stroke="#feb13d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M97 110 L129 118 L145 102" stroke="#feb13d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M91 132 L69 150" stroke="#feb13d" stroke-width="12" stroke-linecap="round"/>
+    <path d="M58 182 H148" stroke="#feb13d" stroke-width="9" stroke-linecap="round"/>
+    <path d="M156 168 L172 162 M158 180 H176 M156 192 L172 198" stroke="#feb13d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M112 30 L118 42 M128 26 L128 40 M142 32 L134 44" stroke="#feb13d" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

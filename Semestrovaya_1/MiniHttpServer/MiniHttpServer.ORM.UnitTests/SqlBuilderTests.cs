@@ -1,55 +1,65 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MiniHttpServer.ORM;
 
-namespace MiniHttpServer.ORM;
+namespace MiniHttpServer.ORM.UnitTests;
 
-public static class SqlBuilder
+[TestClass]
+public class SqlBuilderTests
 {
-    private static readonly Regex IdentifierRegex = new(@"^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled);
+    [TestMethod]
+    public void EscapeIdentifier_ValidName_ReturnsIt()
+        => Assert.AreEqual("Cards", SqlBuilder.EscapeIdentifier("Cards"));
 
-    public static string EscapeIdentifier(string identifier)
+    [TestMethod]
+    public void EscapeIdentifier_AllowsUnderscoresAndDigits()
+        => Assert.AreEqual("my_table_2", SqlBuilder.EscapeIdentifier("my_table_2"));
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("   ")]
+    [DataRow("table name")]
+    [DataRow("table;DROP")]
+    [DataRow("1starts_with_digit")]
+    public void EscapeIdentifier_InvalidName_Throws(string bad)
+        => Assert.ThrowsExactly<ArgumentException>(() => SqlBuilder.EscapeIdentifier(bad));
+
+    [TestMethod]
+    public void BuildSelect_ReturnsStarFromTable()
+        => Assert.AreEqual("SELECT * FROM Cards", SqlBuilder.BuildSelect("Cards"));
+
+    [TestMethod]
+    public void BuildSelectById_AddsWhereId()
+        => Assert.AreEqual("SELECT * FROM Cards WHERE Id = @Id", SqlBuilder.BuildSelectById("Cards"));
+
+    [TestMethod]
+    public void BuildInsert_BuildsColumnsAndParameters()
     {
-        if (string.IsNullOrWhiteSpace(identifier) || !IdentifierRegex.IsMatch(identifier))
-            throw new ArgumentException("Недопустимое имя SQL-идентификатора.", nameof(identifier));
-
-        return identifier;
+        string sql = SqlBuilder.BuildInsert("Cards", new List<string> { "Name", "ManaCost" });
+        Assert.AreEqual("INSERT INTO Cards (Name, ManaCost) VALUES (@Name, @ManaCost)", sql);
     }
 
-    public static string BuildSelect(string tableName)
-        => $"SELECT * FROM {EscapeIdentifier(tableName)}";
+    [TestMethod]
+    public void BuildInsert_EmptyColumns_Throws()
+        => Assert.ThrowsExactly<ArgumentException>(() => SqlBuilder.BuildInsert("Cards", Array.Empty<string>()));
 
-    public static string BuildSelectById(string tableName)
-        => $"SELECT * FROM {EscapeIdentifier(tableName)} WHERE Id = @Id";
-
-    public static string BuildInsert(string tableName, IReadOnlyList<string> columns)
+    [TestMethod]
+    public void BuildUpdate_BuildsAssignmentsAndWhereId()
     {
-        string table = EscapeIdentifier(tableName);
-        EnsureColumns(columns);
-
-        string names = string.Join(", ", columns.Select(EscapeIdentifier));
-        string values = string.Join(", ", columns.Select(c => "@" + c));
-
-        return $"INSERT INTO {table} ({names}) VALUES ({values})";
+        string sql = SqlBuilder.BuildUpdate("Cards", new List<string> { "Name", "ManaCost" });
+        Assert.AreEqual("UPDATE Cards SET Name = @Name, ManaCost = @ManaCost WHERE Id = @Id", sql);
     }
 
-    public static string BuildUpdate(string tableName, IReadOnlyList<string> columns)
-    {
-        string table = EscapeIdentifier(tableName);
-        EnsureColumns(columns);
+    [TestMethod]
+    public void BuildUpdate_WithIdColumn_Throws()
+        => Assert.ThrowsExactly<ArgumentException>(() => SqlBuilder.BuildUpdate("Cards", new List<string> { "Id", "Name" }));
 
-        if (columns.Any(c => c.Equals("Id", StringComparison.OrdinalIgnoreCase)))
-            throw new ArgumentException("Первичный ключ Id нельзя изменять.", nameof(columns));
+    [TestMethod]
+    public void BuildDelete_ReturnsWhereId()
+        => Assert.AreEqual("DELETE FROM Cards WHERE Id = @Id", SqlBuilder.BuildDelete("Cards"));
 
-        string assignments = string.Join(", ", columns.Select(c => $"{EscapeIdentifier(c)} = @{c}"));
-
-        return $"UPDATE {table} SET {assignments} WHERE Id = @Id";
-    }
-
-    public static string BuildDelete(string tableName)
-        => $"DELETE FROM {EscapeIdentifier(tableName)} WHERE Id = @Id";
-
-    private static void EnsureColumns(IReadOnlyList<string> columns)
-    {
-        if (columns is null || columns.Count == 0)
-            throw new ArgumentException("Список столбцов не может быть пустым.", nameof(columns));
-    }
+    [TestMethod]
+    public void BuildSelect_SqlInjectionAttempt_Throws()
+        => Assert.ThrowsExactly<ArgumentException>(() => SqlBuilder.BuildSelect("Cards; DROP TABLE x"));
 }

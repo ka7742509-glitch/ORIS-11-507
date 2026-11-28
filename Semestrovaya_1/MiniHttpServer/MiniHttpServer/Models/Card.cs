@@ -15,5 +15,6 @@ public class Card
     public string? Power { get; set; }
     public string? Toughness { get; set; }
     public string Language { get; set; } = "English";
+    public string? LegalFormats { get; set; }
     public string? ImageUrl { get; set; }
 }

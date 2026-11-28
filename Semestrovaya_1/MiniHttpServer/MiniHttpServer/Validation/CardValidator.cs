@@ -1,20 +1,23 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 
 namespace MiniHttpServer.Validation;
 
 public static class CardValidator
 {
-    private static readonly Regex NamePattern = new(@"^[A-Za-z0-9\s\-',.]{3,100}$", RegexOptions.Compiled);
-    private static readonly Regex ManaCostPattern = new(@"^(\d|[WUBRGCwubrgc]){0,10}$", RegexOptions.Compiled);
+    private static readonly Regex NamePattern = new(
+        @"^[A-Za-z0-9\u00C0-\u024F\s\-',.]{3,100}$",
+        RegexOptions.Compiled);
+
+    private static readonly Regex ManaCostPattern = new(
+        @"^([0-9XWUBRGCwubrgc\s]|One (white|blue|black|red|green|colorless) mana|One (white|blue|black|red|green) or (white|blue|black|red|green) hybrid mana){1,100}$",
+        RegexOptions.Compiled);
 
     public static ValidationResult ValidateName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
             return new ValidationResult(false, "Название карты обязательно.");
-
         if (!NamePattern.IsMatch(name))
-            return new ValidationResult(false, "Название: 3–100 символов, только буквы, цифры, пробелы и дефисы.");
-
+            return new ValidationResult(false, "Название: 3-100 символов, буквы (включая акцентированные), цифры, пробелы и дефисы.");
         return new ValidationResult(true);
     }
 
@@ -22,10 +25,8 @@ public static class CardValidator
     {
         if (string.IsNullOrWhiteSpace(manaCost))
             return new ValidationResult(true);
-
         if (!ManaCostPattern.IsMatch(manaCost))
-            return new ValidationResult(false, "Мана-стоимость: только цифры и символы WUBRGC.");
-
+            return new ValidationResult(false, "Мана-стоимость: цифры, символы WUBRGC или текстовая мана.");
         return new ValidationResult(true);
     }
 
@@ -33,10 +34,8 @@ public static class CardValidator
     {
         if (string.IsNullOrWhiteSpace(typeLine))
             return new ValidationResult(false, "Тип карты обязателен.");
-
         if (typeLine.Length > 200)
             return new ValidationResult(false, "Тип карты: не более 200 символов.");
-
         return new ValidationResult(true);
     }
 }

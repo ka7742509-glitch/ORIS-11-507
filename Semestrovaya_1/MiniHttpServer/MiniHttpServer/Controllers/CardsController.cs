@@ -1,4 +1,5 @@
-﻿using MiniHttpServer.Framework.Attributes;
+﻿using System.Text.RegularExpressions;
+using MiniHttpServer.Framework.Attributes;
 using MiniHttpServer.Framework.Controllers;
 using MiniHttpServer.Framework.Results;
 using MiniHttpServer.Models;
@@ -10,14 +11,23 @@ namespace MiniHttpServer.Controllers;
 public class CardsController : BaseController
 {
     private const int DefaultPageSize = 72;
+
+    private static readonly Regex ManaTokenRegex = new(
+        @"(?<num>\d+|X)|One\s+(?<c1>white|blue|black|red|green|colorless)\s+mana|One\s+(?<h1>white|blue|black|red|green)\s+or\s+(?<h2>white|blue|black|red|green)\s+hybrid\s+mana",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex RulesSplitRegex = new(
+        @"(?<=[a-z])(?=[A-Z])|(?<=[.)""])(?=[A-Z])|\u0001",
+        RegexOptions.Compiled);
+
     private readonly ICardRepository _repository;
 
     public CardsController()
     {
         _repository = new CardRepository();
     }
-    
-        [Get]
+
+    [Get]
     public async Task<IHttpResult> List(int page = 1, string sort = "number", string order = "asc", string q = "")
     {
         if (page < 1) page = 1;
@@ -40,7 +50,7 @@ public class CardsController : BaseController
             c.ManaCost,
             c.ImageUrl
         }).ToList();
-        
+
         var pageLinks = new List<object>();
         if (totalPages > 1)
         {
@@ -65,7 +75,7 @@ public class CardsController : BaseController
                 ? new { Url = Url(totalPages), Label = "»|", IsActive = false, Disabled = false }
                 : new { Url = "", Label = "»|", IsActive = false, Disabled = true });
         }
-        
+
         return Page("Cards/List.html", new
         {
             Set = new CardSet
@@ -87,7 +97,7 @@ public class CardsController : BaseController
             PageLinks = pageLinks
         });
     }
-    
+
     [Get]
     public async Task<IHttpResult> Details(int id)
     {
@@ -96,13 +106,11 @@ public class CardsController : BaseController
             return new JsonResult(new { success = false, message = "Карта не найдена" }, 404);
 
         var set = (await _repository.GetSetByIdAsync(card.SetId))
-                  ?? new CardSet { Code = "HOB", Name = "Magic: The Gathering | The Hobbit" };
-
+            ?? new CardSet { Code = "HOB", Name = "Magic: The Gathering | The Hobbit" };
         var rarity = (await _repository.GetRarityByIdAsync(card.RarityId))
-                     ?? new Rarity { Name = "Unknown" };
-
+            ?? new Rarity { Name = "Unknown" };
         var artist = (await _repository.GetArtistByIdAsync(card.ArtistId))
-                     ?? new Artist { Name = "Unknown" };
+            ?? new Artist { Name = "Unknown" };
 
         var languages = new[]
         {
@@ -113,6 +121,7 @@ public class CardsController : BaseController
             new { Code = "IT", Name = "Italian", IsActive = false },
             new { Code = "JP", Name = "Japanese", IsActive = false }
         };
+
         return Page("Cards/Details.html", new
         {
             Card = card,
@@ -124,10 +133,14 @@ public class CardsController : BaseController
                 ? $"{card.Power}/{card.Toughness}"
                 : null,
             Languages = languages,
-            LegalFormats = "Brawl, Commander, Duel, Legacy, Modern, MTGO, Penny, Premodern, Standard"
+            LegalFormats = string.IsNullOrWhiteSpace(card.LegalFormats)
+                ? "Alchemy, Brawl, Commander, Historic, Legacy, Modern, Pioneer, Standard, Vintage"
+                : card.LegalFormats,
+            ManaSymbols = BuildManaSymbols(card.ManaCost),
+            RulesParagraphs = BuildRulesParagraphs(card.RulesText)
         });
     }
-    
+
     [Get]
     public async Task<IHttpResult> Search(string q = "")
     {
@@ -137,4 +150,71 @@ public class CardsController : BaseController
         var results = await _repository.SearchAsync(q, 10);
         return Json(results.Select(c => new { id = c.Id, name = c.Name, number = c.Number }).ToList());
     }
+
+    private static List<object> BuildManaSymbols(string? manaCost)
+    {
+        var symbols = new List<object>();
+        if (string.IsNullOrWhiteSpace(manaCost))
+            return symbols;
+
+        foreach (Match m in ManaTokenRegex.Matches(manaCost))
+        {
+            if (m.Groups["num"].Success)
+            {
+                symbols.Add(new { Label = m.Groups["num"].Value, Class = "cd-pip cd-pip--generic", Title = m.Groups["num"].Value });
+            }
+            else if (m.Groups["c1"].Success)
+            {
+                string color = m.Groups["c1"].Value.ToLowerInvariant();
+                symbols.Add(new { Label = ColorLetter(color), Class = "cd-pip cd-pip--" + ColorKey(color), Title = color });
+            }
+            else
+            {
+                string a = ColorKey(m.Groups["h1"].Value.ToLowerInvariant());
+                string b = ColorKey(m.Groups["h2"].Value.ToLowerInvariant());
+                symbols.Add(new { Label = "", Class = "cd-pip cd-pip--" + a + b, Title = a + "/" + b });
+            }
+        }
+
+        return symbols;
+    }
+
+    private static List<string> BuildRulesParagraphs(string? rulesText)
+    {
+        var paragraphs = new List<string>();
+        if (string.IsNullOrWhiteSpace(rulesText))
+            return paragraphs;
+
+        string normalized = Regex.Replace(rulesText, @"\s+", " ").Replace("//ADV//", "\u0001");
+        normalized = Regex.Replace(normalized, @"\s+([,.])", "$1");
+
+        foreach (string part in RulesSplitRegex.Split(normalized))
+        {
+            string p = part.Trim();
+            if (p.Length > 0)
+                paragraphs.Add(p);
+        }
+
+        return paragraphs;
+    }
+
+    private static string ColorKey(string color) => color switch
+    {
+        "white" => "w",
+        "blue" => "u",
+        "black" => "b",
+        "red" => "r",
+        "green" => "g",
+        _ => "c"
+    };
+
+    private static string ColorLetter(string color) => color switch
+    {
+        "white" => "W",
+        "blue" => "U",
+        "black" => "B",
+        "red" => "R",
+        "green" => "G",
+        _ => "C"
+    };
 }

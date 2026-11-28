@@ -37,7 +37,6 @@ public sealed class ControllersHandler : RequestHandler
 
         string relativePath = localPath.Substring(basePath.Length);
         RouteInfo? route = _routeResolver.Resolve(relativePath, request.HttpMethod);
-
         if (route is null)
         {
             await HandleNextAsync(context);
@@ -51,7 +50,6 @@ public sealed class ControllersHandler : RequestHandler
         }
 
         object?[] arguments;
-
         try
         {
             NameValueCollection values = await CollectValuesAsync(request);
@@ -65,14 +63,12 @@ public sealed class ControllersHandler : RequestHandler
         }
 
         IHttpResult result;
-
         try
         {
             var controller = (BaseController)Activator.CreateInstance(route.ControllerType)!;
             controller.Initialize(context, _sessionService);
 
             object? actionResult = route.Method.Invoke(controller, arguments);
-
             if (actionResult is Task task)
             {
                 await task;
@@ -92,7 +88,6 @@ public sealed class ControllersHandler : RequestHandler
         {
             Exception inner = ex.InnerException ?? ex;
             Console.WriteLine($"[ERROR] {route.ControllerType.Name}.{route.Method.Name}: {inner.GetType().Name}: {inner.Message}");
-
             int code = MapExceptionToStatusCode(inner);
             await SendErrorAsync(context, code, GetPublicMessage(code));
             return;
@@ -100,7 +95,6 @@ public sealed class ControllersHandler : RequestHandler
         catch (Exception ex)
         {
             Console.WriteLine($"[ERROR] Выполнение действия: {ex.GetType().Name}: {ex.Message}");
-
             int code = MapExceptionToStatusCode(ex);
             await SendErrorAsync(context, code, GetPublicMessage(code));
             return;
@@ -121,7 +115,7 @@ public sealed class ControllersHandler : RequestHandler
         string? sessionId = context.Request.Cookies["sessionId"]?.Value;
         return _sessionService.GetUserId(sessionId).HasValue;
     }
-    
+
     private static int MapExceptionToStatusCode(Exception ex)
     {
         string typeName = ex.GetType().Name;
@@ -132,10 +126,8 @@ public sealed class ControllersHandler : RequestHandler
         if (typeName == "PostgresException")
         {
             string? sqlState = ex.GetType().GetProperty("SqlState")?.GetValue(ex) as string;
-
             if (sqlState is not null && sqlState.StartsWith("23"))
                 return 409;
-
             return 500;
         }
 
@@ -162,7 +154,6 @@ public sealed class ControllersHandler : RequestHandler
     private static async Task<NameValueCollection> CollectValuesAsync(HttpListenerRequest request)
     {
         NameValueCollection query = request.QueryString;
-
         if (!request.HasEntityBody)
             return query;
 
@@ -181,10 +172,8 @@ public sealed class ControllersHandler : RequestHandler
     private static object? ExtractTaskResult(Task task)
     {
         Type taskType = task.GetType();
-
         if (!taskType.IsGenericType)
             return null;
-
         return taskType.GetProperty("Result")?.GetValue(task);
     }
 
@@ -194,9 +183,10 @@ public sealed class ControllersHandler : RequestHandler
         {
             string accept = context.Request.Headers["Accept"] ?? string.Empty;
             bool wantsHtml = accept.Contains("text/html", StringComparison.OrdinalIgnoreCase);
+            string path = context.Request.Url?.LocalPath ?? "/";
 
             IHttpResult result = wantsHtml
-                ? new HtmlResult(BuildErrorHtml(code, message), code)
+                ? new HtmlResult(ErrorPage.Render(code, message, path), code)
                 : new JsonResult(new { success = false, message }, code);
 
             await result.ExecuteAsync(context.Response);
@@ -205,23 +195,5 @@ public sealed class ControllersHandler : RequestHandler
         {
             Console.WriteLine($"[WARN] Не удалось отправить ответ {code}: {ex.Message}");
         }
-    }
-    private static string BuildErrorHtml(int code, string message)
-    {
-        var settings = ConfigurationManager.Instance.Settings;
-        string safeMessage = WebUtility.HtmlEncode(message);
-
-        string links = string.Empty;
-
-        if (code == 401)
-            links += $"<p><a href=\"{settings.LoginPagePath}\">Войти в панель управления</a></p>";
-
-        links += $"<p><a href=\"{settings.HomePagePath}\">Вернуться на главную</a></p>";
-
-        return "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"utf-8\">" +
-               $"<title>{code}</title></head><body>" +
-               $"<h1>{code}</h1><p>{safeMessage}</p>" +
-               links +
-               "</body></html>";
     }
 }

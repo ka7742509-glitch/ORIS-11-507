@@ -1,73 +1,153 @@
-# Gatherer Clone - семестровая работа
+# Семестровая работа №1 по ОРИС
 
-Клон каталога карт Magic: The Gathering (gatherer.wizards.com) на собственном HTTP-сервере: маршрутизация через атрибуты, свой шаблонизатор, своя ORM поверх Npgsql/PostgreSQL, административная панель, Docker-развёртывание.
+Учебный клон каталога коллекционных карт Magic: The Gathering
+(оригинал: gatherer.wizards.com). Сайт написан на собственном HTTP-сервере
+без ASP.NET Core: свой шаблонизатор, своя ORM поверх PostgreSQL,
+административная панель с авторизацией, живой поиск и Docker-развёртывание.
 
-## Стек
-- C# / .NET 10, консольное приложение + HttpListener
-- PostgreSQL, Npgsql
-- Собственные библиотеки: Framework (сервер, маршруты, результаты, сессии), HtmlTemplating (шаблонизатор), ORM (OrmContext, SqlBuilder, EntityMapper)
-- HTML / CSS / JavaScript без фреймворков
+Выполнил студент группы 11-507. Тема — «Коллекционные карты»:
+каталог карт с поиском и страница отдельной карты, плюс админ-панель.
 
-## Быстрый старт (Docker)
+---
 
-    docker compose up --build
+## Что умеет сайт
 
-Открыть http://localhost:8888/cards/list
-База инициализируется автоматически из sql/01_schema.sql и sql/02_seed.sql.
+- **Каталог** — сетка из 278 карт сета The Hobbit, сортировка, пагинация,
+  поиск по названию с живыми подсказками (без перезагрузки страницы).
+- **Страница карты** — изображение, название, мана-стоимость кружками,
+  тип, редкость, текст правил абзацами, флейвор, художник, сила/выносливость,
+  сет, номер, язык и список легальных форматов.
+- **Админ-панель** — вход по логину и паролю, просмотр списка карт,
+  создание, редактирование и удаление карт с проверкой данных
+  на клиенте и на сервере.
+- **Страницы ошибок** — при неверном адресе или запросе сервер не падает,
+  а показывает страницу с кодом ошибки и кнопками возврата.
 
-## Локальный запуск
-1. Установить PostgreSQL и создать базу oriscards.
-2. Выполнить sql/01_schema.sql, затем sql/02_seed.sql.
-3. Проверить MiniHttpServer/settings.json (ConnectionString, AdminPasswordHash).
-4. Запустить: dotnet run --project MiniHttpServer
+Данные: 4 связанные таблицы (сеты, художники, редкости, карты),
+278 карт, 82 художника, 4 редкости. Картинки хранятся локально,
+поэтому сайт работает без интернета.
 
-## Административная панель
-Адрес: http://localhost:8888/auth/login
-Логин: admin. Пароль по умолчанию: admin123
-В конфигурации хранится SHA256-хеш пароля, а не сам пароль.
+---
+
+## Что нужно установить
+
+**Вариант 1 — через Docker (проще всего):**
+Docker Desktop 
+После установки запусти его и дождись статуса «Engine running».
+
+**Вариант 2 — локально:**
+- .NET SDK 10 
+- PostgreSQL 15+
+
+---
+
+## Запуск через Docker
+
+Открой PowerShell в папке проекта (там, где лежит `docker-compose.yml`)
+и выполни одну команду:
+
+```powershell
+docker compose up --build
+```
+
+База создастся и заполнится автоматически. Когда в логах появится
+строка «Сервер запущен», открой в браузере:
+
+**http://localhost:8888/cards/list**
+
+Остановить: `Ctrl+C` в терминале или `docker compose down`.
+Запустить заново с чистой базой: `docker compose down -v`, затем `docker compose up --build`.
+
+---
+
+## Запуск локально (без Docker)
+
+1. Создай базу данных `oriscards` в PostgreSQL.
+2. Выполни по очереди скрипты `sql/01_schema.sql` и `sql/02_seed.sql`
+   (через pgAdmin → Query Tool или командой `psql -U postgres -d oriscards -f sql\01_schema.sql`).
+3. Проверь в `MiniHttpServer/settings.json` строку подключения —
+   пароль должен совпадать с твоим паролем postgres (по умолчанию `1234`).
+4. Запусти сервер:
+
+```powershell
+dotnet run --project MiniHttpServer
+```
+
+Открой **http://localhost:8888/cards/list**.
+
+Команды в консоли сервера: `start`, `stop`, `restart`, `exit`.
+
+---
+
+## Как пользоваться сайтом
+
+### Каталог — http://localhost:8888/cards/list
+
+- Клик по карточке открывает страницу карты.
+- Строка поиска в шапке: начни вводить название (от 2 букв) — появится
+  список подсказок, клик по нему ведёт на карту. Enter — обычный поиск.
+- **Sorted By** и **Ascending/Descending** — сортировка списка.
+- Внизу — кнопки страниц и поле **Go to** для перехода на нужную страницу.
+
+### Страница карты
+
+Все поля берутся из базы. Внизу — блок Printings с миниатюрой
+и переключателями языков.
+
+### Админ-панель — http://localhost:8888/auth/login
+
+Логин: **admin**  
+Пароль: **admin123**
+
+После входа откроется список карт:
+- **+ Добавить карту** — форма создания (название, мана, тип, редкость,
+  художник, тексты, сила/выносливость, ссылка на картинку);
+- **Ред.** — редактирование карты;
+- **Удалить** — удаление с подтверждением;
+- **На сайт** — вернуться в каталог, **Выйти** — завершить сеанс.
+
+Поля проверяются прямо при вводе: под полем появляется сообщение об ошибке
+и счётчик символов. Те же правила проверяются и на сервере.
+
+---
 
 ## Маршруты
-| URL | Метод | Обработчик | Назначение |
-|---|---|---|---|
-| /cards/list | GET | CardsController.List | каталог: пагинация, сортировка, поиск |
-| /cards/details?id=N | GET | CardsController.Details | страница карты |
-| /cards/search?q=... | GET | CardsController.Search | JSON для живого поиска (AJAX) |
-| /auth/login | GET/POST | AuthController.Login | форма входа и проверка |
-| /auth/logout | POST | AuthController.Logout | выход |
-| /admin/index | GET | AdminController.Index | дашборд (требуется сессия) |
-| /admin/create | GET/POST | AdminController.Create | создание карты |
-| /admin/edit?id=N | GET/POST | AdminController.Edit | редактирование карты |
-| /admin/delete | POST | AdminController.Delete | удаление карты |
 
-## Архитектура обработки запроса
+| Адрес | Назначение |
+|---|---|
+| `/cards/list` | каталог карт |
+| `/cards/details?id=N` | страница карты |
+| `/cards/search?q=...` | JSON для живого поиска |
+| `/auth/login` | вход в админку |
+| `/admin/index` | список карт (нужен вход) |
+| `/admin/create` | создание карты |
+| `/admin/edit?id=N` | редактирование карты |
+| `/admin/delete` | удаление карты |
 
-    HttpListener -> HttpServer -> LoggingHandler -> StaticFilesHandler ->
-    ControllersHandler -> NotFoundHandler
-
-    ControllersHandler: RouteResolver (атрибуты [Controller]/[Get]/[Post]) ->
-    ParameterBinder -> проверка [Authorize] через UserSessionService ->
-    метод контроллера -> Repository -> OrmContext -> PostgreSQL ->
-    PageResult -> HtmlTemplateRenderer -> HTML-ответ
-
-## Надёжность
-- Любое исключение обработчика превращается в 500/503/409, процесс не падает.
-- NpgsqlException (нет соединения) -> 503; PostgresException класса 23xxx -> 409.
-- Лимит глубины рекурсии шаблона (защита от StackOverflow).
-- Лимит размера тела запроса, таймаут подключения к БД.
-- Глобальные обработчики UnhandledException и UnobservedTaskException.
-
-## Валидация
-Одни и те же правила на трёх уровнях: HTML5 pattern в формах,
-static/js/validation.js (мгновенная подсветка),
-Validation/CardValidator.cs (сервер, регулярки имени и мана-стоимости).
+---
 
 ## Тесты
 
-    dotnet test
+```powershell
+dotnet test
+```
 
-122 теста: маршрутизация, привязка параметров, шаблонизатор, ORM, сессии.
+Три набора юнит-тестов: движок сервера (маршрутизация, обработчики,
+результаты, сессии), ORM (построение SQL, маппинг сущностей)
+и шаблонизатор (переменные, условия, циклы).
 
-## Данные
-278 карт сета Magic: The Gathering | The Hobbit собраны со страниц Gatherer,
-изображения хранятся локально в static/images/cards (001.webp ... 278.webp),
-поэтому сайт работает без внешнего интернета.
+---
+
+## Структура проекта
+
+```
+MiniHttpServer/                  приложение: контроллеры, модели, репозиторий,
+                                 шаблоны (Templates), статика (static), настройки
+MiniHttpServer.Framework/        HTTP-сервер, маршрутизация, обработчики, сессии
+MiniHttpServer.HtmlTemplating/   шаблонизатор
+MiniHttpServer.ORM/              ORM поверх Npgsql
+*.UnitTests/                     три тестовых проекта
+sql/                             01_schema.sql, 02_seed.sql
+docker/, Dockerfile,
+docker-compose.yml               развёртывание в контейнере
+```

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniHttpServer.ORM.UnitTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2640eb708b020533778cbcc99c1517f6d5d11f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ad7cdcbf86c211951d52e3e30da23f65731fa21d")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniHttpServer.ORM.UnitTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniHttpServer.ORM.UnitTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,16 +1,16 @@
-﻿(function () {
+(function () {
     const rules = {
         name: {
-            pattern: /^[A-Za-z0-9\s\-',.]{3,100}$/,
-            message: 'Название: 3–100 символов, буквы, цифры, пробелы и дефисы.'
+            pattern: /^[A-Za-z0-9\u00C0-\u024F\s\-',.]{3,100}$/,
+            message: 'Название: 3-100 символов, буквы (включая акцентированные), цифры, пробелы и дефисы.'
         },
         manaCost: {
-            pattern: /^(\d|[WUBRGCwubrgc]){0,10}$/,
-            message: 'Мана: только цифры и символы WUBRGC, до 10 символов.'
+            pattern: /^([0-9XWUBRGCwubrgc\s]|One (white|blue|black|red|green|colorless) mana|One (white|blue|black|red|green) or (white|blue|black|red|green) hybrid mana){1,100}$/,
+            message: 'Мана: цифры, символы WUBRGC или текстовая мана.'
         },
         login: {
             pattern: /^[a-zA-Z0-9_]{3,20}$/,
-            message: 'Логин: 3–20 символов, латиница, цифры, подчёркивание.'
+            message: 'Логин: 3-20 символов, латиница, цифры, подчёркивание.'
         }
     };
 
