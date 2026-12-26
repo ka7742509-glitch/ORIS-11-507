@@ -1,0 +1,12 @@
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.AssemblyInfoInputs.cache
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.AssemblyInfo.cs
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.csproj.CoreCompileInputs.cache
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.sourcelink.json
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\bin\Debug\net10.0\DotAndGame.Shared.deps.json
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\bin\Debug\net10.0\DotAndGame.Shared.dll
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\bin\Debug\net10.0\DotAndGame.Shared.pdb
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.dll
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\refint\DotAndGame.Shared.dll
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\DotAndGame.Shared.pdb
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_12\DotAndGame\DotAndGame.Shared\obj\Debug\net10.0\ref\DotAndGame.Shared.dll

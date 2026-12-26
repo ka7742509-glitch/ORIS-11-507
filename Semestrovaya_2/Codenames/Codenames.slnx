@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Codenames.Server.UnitTests/Codenames.Server.UnitTests.csproj" />
+  <Project Path="Codenames.Server/Codenames.Server.csproj" />
+  <Project Path="Codenames.Shared/Codenames.Shared.csproj" />
+  <Project Path="Codenames/Codenames.csproj" />
+</Solution>

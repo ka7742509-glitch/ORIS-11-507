@@ -1,0 +1,15 @@
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\bin\Debug\net10.0\DotAndGame.Client.Console.exe
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\bin\Debug\net10.0\DotAndGame.Client.Console.deps.json
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\bin\Debug\net10.0\DotAndGame.Client.Console.runtimeconfig.json
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\bin\Debug\net10.0\DotAndGame.Client.Console.dll
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\bin\Debug\net10.0\DotAndGame.Client.Console.pdb
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.AssemblyInfoInputs.cache
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.AssemblyInfo.cs
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.csproj.CoreCompileInputs.cache
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.sourcelink.json
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.dll
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\refint\DotAndGame.Client.Console.dll
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.pdb
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\DotAndGame.Client.Console.genruntimeconfig.cache
+C:\Users\ka774\Desktop\ORIS-11-507\HomeWork_11\DotAndGame\DotAndGame.Client.Console\obj\Debug\net10.0\ref\DotAndGame.Client.Console.dll

@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:Codenames.Converters"
+             x:Class="Codenames.MainPage"
+             Title="Codenames"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F6FA">
+
+    <Grid Padding="18">
+
+        <Border x:Name="LoginPanel"
+                MaximumWidthRequest="430"
+                Padding="26"
+                BackgroundColor="White"
+                Stroke="#D8DCE6"
+                VerticalOptions="Center"
+                HorizontalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <ScrollView>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="CODENAMES"
+                           FontSize="34"
+                           FontAttributes="Bold"
+                           TextColor="#1F2430"
+                           HorizontalOptions="Center"/>
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Никнейм"
+                           MaxLength="30"
+                           BackgroundColor="#F0F2F7"
+                           TextColor="#1F2430"/>
+                    <Picker x:Name="GenderPicker"
+                            Title="Пол"
+                            BackgroundColor="#F0F2F7"
+                            TextColor="#1F2430"
+                            TitleColor="#8A8F98"/>
+                    <Grid ColumnDefinitions="*,100" ColumnSpacing="10">
+                        <Entry x:Name="HostEntry"
+                               Text="127.0.0.1"
+                               Placeholder="Адрес сервера"
+                               BackgroundColor="#F0F2F7"
+                               TextColor="#1F2430"/>
+                        <Entry x:Name="PortEntry"
+                               Grid.Column="1"
+                               Text="8888"
+                               MaxLength="5"
+                               Keyboard="Numeric"
+                               BackgroundColor="#F0F2F7"
+                               TextColor="#1F2430"/>
+                    </Grid>
+                    <Button x:Name="ConnectButton"
+                            Text="Подключиться"
+                            Clicked="OnConnectClicked"/>
+                    <Label x:Name="LoginErrorLabel"
+                           TextColor="#C0392B"
+                           FontSize="12"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+
+        <Grid x:Name="GamePanel"
+              IsVisible="False"
+              RowDefinitions="Auto,Auto,*,Auto"
+              RowSpacing="12">
+
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="CODENAMES"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#1F2430"/>
+                    <Label x:Name="MeLabel"
+                           FontSize="14"
+                           TextColor="#34495E"/>
+                    <Label x:Name="RoleHintLabel"
+                           FontSize="12"
+                           TextColor="#8A8F98"/>
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        Text="Выйти"
+                        BackgroundColor="#8A8F98"
+                        VerticalOptions="Start"
+                        Clicked="OnExitClicked"/>
+            </Grid>
+
+            <Border x:Name="StatusBorder"
+                    Grid.Row="1"
+                    Padding="14,10"
+                    BackgroundColor="#FFFFFF"
+                    Stroke="#C0392B"
+                    StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="TurnLabel"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="#1F2430"/>
+                        <Label x:Name="PhaseLabel"
+                               FontSize="12"
+                               TextColor="#6E6E6E"/>
+                    </VerticalStackLayout>
+                    <Label x:Name="RedLeftLabel"
+                           Grid.Column="1"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#C0392B"
+                           VerticalOptions="Center"/>
+                    <Label x:Name="BlueLeftLabel"
+                           Grid.Column="2"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#2471A3"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <Grid x:Name="ContentGrid"
+                  Grid.Row="2"
+                  ColumnDefinitions="*,280"
+                  ColumnSpacing="14">
+
+                <Border x:Name="BoardBorder"
+                        Padding="10"
+                        HeightRequest="470"
+                        BackgroundColor="#FFFFFF"
+                        Stroke="#D8DCE6"
+                        VerticalOptions="Start">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+                    <Grid>
+                        <Grid x:Name="BoardGrid"
+                              RowDefinitions="*,*,*,*,*"
+                              ColumnDefinitions="*,*,*,*,*"
+                              RowSpacing="8"
+                              ColumnSpacing="8"/>
+                        <Label x:Name="WaitingLabel"
+                               Text="Ожидаем игроков..."
+                               FontSize="18"
+                               TextColor="#8A8F98"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <ScrollView x:Name="SideScroll" Grid.Column="1">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Border Padding="12" BackgroundColor="White" Stroke="#D8DCE6">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label x:Name="PlayersHeaderLabel"
+                                       Text="Игроки (0/4)"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="#1F2430"/>
+                                <CollectionView x:Name="PlayersList" HeightRequest="150">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ColumnDefinitions="12,*"
+                                                  ColumnSpacing="8"
+                                                  Padding="0,5">
+                                                <BoxView WidthRequest="12"
+                                                         HeightRequest="12"
+                                                         VerticalOptions="Center"
+                                                         Color="{Binding Color}"/>
+                                                <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                                    <Label FontSize="14"
+                                                           FontAttributes="Bold"
+                                                           TextColor="#1F2430">
+                                                        <Label.Text>
+                                                            <MultiBinding StringFormat="{}{0}  {1}">
+                                                                <Binding Path="Name"/>
+                                                                <Binding Path="Gender">
+                                                                    <Binding.Converter>
+                                                                        <conv:GenderToSymbolConverter/>
+                                                                    </Binding.Converter>
+                                                                </Binding>
+                                                            </MultiBinding>
+                                                        </Label.Text>
+                                                    </Label>
+                                                    <Label Text="{Binding Gender}"
+                                                           FontSize="11"
+                                                           TextColor="#8A8F98"/>
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border x:Name="ClueInputPanel"
+                                Padding="12"
+                                BackgroundColor="White"
+                                Stroke="#D8DCE6"
+                                IsVisible="False">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Ваша подсказка"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="#1F2430"/>
+                                <Entry x:Name="ClueWordEntry"
+                                       Placeholder="Одно слово"
+                                       MaxLength="30"
+                                       BackgroundColor="#F0F2F7"
+                                       TextColor="#1F2430"/>
+                                <Entry x:Name="ClueNumberEntry"
+                                       Placeholder="Число 1-9"
+                                       MaxLength="1"
+                                       Keyboard="Numeric"
+                                       BackgroundColor="#F0F2F7"
+                                       TextColor="#1F2430"/>
+                                <Button Text="Дать подсказку"
+                                        Clicked="OnSendClueClicked"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border x:Name="ClueViewPanel"
+                                Padding="12"
+                                BackgroundColor="White"
+                                Stroke="#D8DCE6"
+                                IsVisible="False">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Подсказка капитана"
+                                       FontSize="13"
+                                       TextColor="#8A8F98"/>
+                                <Label x:Name="ClueLabel"
+                                       FontSize="24"
+                                       FontAttributes="Bold"
+                                       TextColor="#1F2430"/>
+                                <Label x:Name="GuessHintLabel"
+                                       FontSize="12"
+                                       TextColor="#6E6E6E"/>
+                                <Button x:Name="PassButton"
+                                        Text="Завершить ход"
+                                        BackgroundColor="#8A8F98"
+                                        IsVisible="False"
+                                        Clicked="OnPassClicked"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Padding="12" BackgroundColor="White" Stroke="#D8DCE6">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Журнал событий"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="#1F2430"/>
+                                <CollectionView x:Name="LogList" HeightRequest="210">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Label Text="{Binding .}"
+                                                   FontSize="12"
+                                                   TextColor="#34495E"
+                                                   Padding="0,3"/>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+
+            <Border x:Name="ResultBanner"
+                    Grid.Row="3"
+                    IsVisible="False"
+                    Padding="16"
+                    BackgroundColor="#1F2430">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="ResultTitleLabel"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Label x:Name="ResultDetailsLabel"
+                               FontSize="13"
+                               TextColor="#D8DCE6"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Новая игра"
+                            VerticalOptions="Center"
+                            Clicked="OnRestartClicked"/>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Grid>
+</ContentPage>

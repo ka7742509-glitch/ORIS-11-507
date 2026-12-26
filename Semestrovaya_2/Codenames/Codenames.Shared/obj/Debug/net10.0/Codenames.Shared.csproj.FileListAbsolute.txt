@@ -1,0 +1,12 @@
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\bin\Debug\net10.0\Codenames.Shared.deps.json
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\bin\Debug\net10.0\Codenames.Shared.dll
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\bin\Debug\net10.0\Codenames.Shared.pdb
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.AssemblyInfoInputs.cache
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.AssemblyInfo.cs
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.csproj.CoreCompileInputs.cache
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.sourcelink.json
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.dll
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\refint\Codenames.Shared.dll
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\Codenames.Shared.pdb
+C:\Users\ka774\Desktop\ORIS-11-507\Semestrovaya_2\Codenames\Codenames.Shared\obj\Debug\net10.0\ref\Codenames.Shared.dll
